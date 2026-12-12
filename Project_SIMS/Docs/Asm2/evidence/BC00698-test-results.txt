@@ -1,0 +1,20 @@
+BC00698 - test and coverage results (run on 2026-12-12, text output, no screenshots)
+
+$ git log -1 --format="%h %s"
+2d792d8 docs: update test, coverage, defect and screenshot evidence
+
+$ dotnet test SIMS.sln
+Passed!  - Failed:     0, Passed:   417, Skipped:     0, Total:   417, Duration: 29 s - SIMS.Tests.dll (net8.0)
+
+$ dotnet test SIMS.sln --filter "FullyQualifiedName~Grading|FullyQualifiedName~Statistic"
+Passed!  - Failed:     0, Passed:    71, Skipped:     0, Total:    71, Duration: 2 s - SIMS.Tests.dll (net8.0)
+
+$ dotnet test SIMS.sln --settings coverlet.runsettings --collect:"XPlat Code Coverage"
+Passed!  - Failed:     0, Passed:   417, Skipped:     0, Total:   417, Duration: 29 s - SIMS.Tests.dll (net8.0)
+
+ReportGenerator 5.6.3 summary:
+  Line coverage: 84.1%
+  Covered lines: 3031
+  Coverable lines: 3601
+  Branch coverage: 71.1% (1368 of 1922)
+  Method coverage: 91.9% (489 of 532)
